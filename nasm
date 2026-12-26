@@ -36,7 +36,7 @@ if [ "$1" == '--help' ]; then
 	echo "This program automatically deletes the object file"
 	echo "If you want to keep the object file add '--keep' flag either at the end or start of the arguments"
 	echo "This program also automatically links the object file"
-	echo "By exporting a shell variable called $NASM_MAIN you can set any name you want to use it as main label instead of _start"
+	echo "By exporting a shell variable called NASM_MAIN you can set any name you want to use it as main label instead of _start"
 	exit 0
 fi
 
