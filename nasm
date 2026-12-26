@@ -1,13 +1,13 @@
 #!/bin/bash
 
-nasm="$(which nasm 2>/dev/null)"
+nasm="$(which /usr/bin/nasm 2>/dev/null)"
 keep="false"
 format="empty"
 i=0
 args=("$@")
 
 if [ -z "$nasm" ]; then
-	echo "Error, nasm not found on path folders"
+	echo "Error, nasm not found on /usr/bin/"
 	exit 1
 fi
 
@@ -26,7 +26,7 @@ if [[ "${args[i+3]}" != "-o" ]];  then
 	exit 1
 fi
 
-nasm "${args[i]}" "${args[i+1]}" "${args[i+2]}" -o "${args[i+2]}.o"
+/usr/bin/nasm "${args[i]}" "${args[i+1]}" "${args[i+2]}" -o "${args[i+2]}.o"
 
 if [ "$?" != 0 ]; then
 	exit 1
@@ -36,8 +36,3 @@ ld "${args[i+2]}.o" -o "${args[i+4]}"
 if [ "$keep" != "true" ]; then
 	rm "${args[i+2]}.o"
 fi
-
-
-
-
-
