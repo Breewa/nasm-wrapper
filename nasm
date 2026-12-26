@@ -72,7 +72,7 @@ if [[ "${args[i-1]}" == '--keep' ]]; then
 	keep=true
 fi
 
-nasm "${argumentos[@]}" -o "$object"
+/usr/bin/nasm "${argumentos[@]}" -o "$object"
 
 if [ "$?" != 0 ]; then
 	if [ "$keep" == "false" ]; then
