@@ -1,6 +1,6 @@
 #!/bin/bash
 
-nasm="$(which /usr/bin/nasm 2>&1)"
+nasm="$(which /usr/bin/nasm 2>/dev/null)"
 ld="$(which ld)"
 i=0
 args=("$@")
