@@ -74,19 +74,33 @@ if [[ "${args[i-1]}" == '--keep' ]]; then
 fi
 
 /usr/bin/nasm "${argumentos[@]}" -o "$object"
+status=$?
 
-if [ "$?" != 0 ]; then
+if [ "$status" != 0 ]; then
 	if [ "$keep" == "false" ]; then
 
 		if [ -e "$object" ]; then
 			rm "$object"
 		fi
 	fi
-	exit $?
+	exit $status
 fi
 
 if [ ! -z "$NASM_MAIN" ]; then
 	ld -e "$NASM_MAIN" "$object" -o  "$output"
+	status=$?
+
+	if [ $status != 0 ]; then
+
+		if [ "$keep" == "false" ]; then
+
+			if [ -e "$object" ]; then
+				rm "$object"
+			fi
+		fi
+		exit $status
+	fi
+
 	if [ "$keep" == "false" ]; then
 
 		if [ -e "$object" ]; then
@@ -97,14 +111,15 @@ if [ ! -z "$NASM_MAIN" ]; then
 fi
 
 ld "$object" -o "$output"
+status=$?
 
-if [ "$?" != 0 ]; then
+if [ "$status" != 0 ]; then
 	if [ "$keep" == "false" ]; then
 		rm "$object"
 	fi
-	exit $?
+	exit $status
+fi
 
 if [ "$keep" == "false" ]; then
 	rm "$object"
 fi
-
