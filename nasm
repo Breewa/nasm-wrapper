@@ -79,8 +79,7 @@ if [ "$?" != 0 ]; then
 	if [ "$keep" == "false" ]; then
 		rm "$object"
 	fi
-
-	exit 1
+	exit $?
 fi
 
 if [ ! -z "$NASM_MAIN" ]; then
@@ -92,6 +91,12 @@ if [ ! -z "$NASM_MAIN" ]; then
 fi
 
 ld "$object" -o "$output"
+
+if [ "$?" != 0 ]; then
+	if [ "$keep" == "false" ]; then
+		rm "$object"
+	fi
+	exit $?
 
 if [ "$keep" == "false" ]; then
 	rm "$object"
